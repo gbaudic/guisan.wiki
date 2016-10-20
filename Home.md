@@ -34,8 +34,17 @@ The first step is to add the necessary headers in your source file:
     #include <guisan.hpp> /* mandatory */
     #include <guisan/sdl.hpp> /* needed for SDL-specific implementations */
 
+Pay attention to the fact that in the case of errors, guisan uses C++ exceptions instead of the integer return codes and `SDL_Set/GetError` combo used by other SDL libraries. 
+
 ## Library initialization
 
+Several objects need to be created to be able to use guisan in your project. According to the examples provided, the required parts are:
+* a Graphics object, like an `SDLGraphics` to handle widget drawing
+* an Input object to manage events
+* an ImageLoader, which is used internally to... load images, for example to create `Icon`s or `ImageButton`s
+* a GUI object
+* a Font object to draw texts such as `Label`s or captions. Guisan provides ImageFont out of the box, but if you prefer to use TrueType fonts, SDLTrueTypeFont is also available (imported from Guichan, justifies the SDL2\_ttf dependency).
+* a Container object. Indeed, the GUI object can only contain one widget, so if you plan to use more than one at the same time, the Container is the only way to go. 
 
 Please note: guisan is **not compatible** (yet) with the new SDL2 Render API!
 
