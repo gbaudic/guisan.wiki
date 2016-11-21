@@ -12,8 +12,9 @@ The following GUI elements are supported by guisan:
 * Icon
 * Dropdown
 * ListBox
-* Textbox
-* Textfield
+* Textbox: a multi-line area for text
+* Textfield: a single-line area for text
+* Passwordfield: a personal addition, which is simply a Textfield displaying `*` instead of the actual characters. 
 * Scrollarea
 * Tabbedarea
 * Tab
