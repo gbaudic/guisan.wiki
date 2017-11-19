@@ -5,7 +5,8 @@ The following GUI elements are supported by guisan:
 * Button: a colored button with a text caption
 * ImageButton: a button which displays an image instead of a caption
 * ImageTextButton: a personal addition, which displays a button containing both an image and a caption next to each other
-* Window: a subwindow which appears inside your SDL window. It uses a custom layout.
+* Window: a subwindow which appears inside your SDL window. It uses a custom layout. 
+* MessageBox: a personal addition subclassed from Window, which allows to display a short text (warning, error, confirmation...) with a few buttons using user-specified texts
 * RadioButton
 * Checkbox
 * Slider
