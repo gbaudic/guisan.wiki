@@ -7,4 +7,10 @@ The demos can also be built this way if needed, using the same solution file.
 
 ## MSYS2
 
+The locations are slightly different from the usual ones on a real Linux system.
+
+    export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/mingw64/lib/pkgconfig  # on 64-bit
+    export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/mingw32/lib/pkgconfig  # on 32-bit
+    scons --prefix=/mingw**
+
 TBD
