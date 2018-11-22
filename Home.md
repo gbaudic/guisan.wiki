@@ -8,7 +8,7 @@ Once you have cloned the repository, build the library and its examples by typin
 
     scons
 
-Note: this will not build the demo.
+Note: this will **not** build the demo.  
 To install, type
 
     sudo scons install
@@ -22,8 +22,8 @@ The authors of Guichan have made an amazing work in documenting their code, but 
 
 As is the case with most libraries, make sure you link your program with the `-lguisan` option. Because guisan requires SDL2, SDL2\_image and SDL2\_ttf, guisan needs to appear before them in the compilation command. It may also be necessary to indicate the correct directory where the headers are installed. 
 
-If your project uses autotools, you can check for the presence of guisan on the system with pkg-config using the `PKG_CHECK_MODULES` macro in your `configure.ac` file.
-
+If your project uses autotools, you can check for the presence of guisan on the system with pkg-config using the `PKG_CHECK_MODULES` macro in your `configure.ac` file.  
+If instead you prefer CMake, thanks to the use of pkg-config, you can use the `PKG_SEARCH_MODULE` macro to look for `guisan`. 
 
 # Using guisan
 
@@ -34,17 +34,18 @@ The first step is to add the necessary headers in your source file:
     #include <guisan.hpp> /* mandatory */
     #include <guisan/sdl.hpp> /* needed for SDL-specific implementations */
 
-Pay attention to the fact that in the case of errors, guisan uses C++ exceptions instead of the integer return codes and `SDL_Set/GetError` combo used by other SDL libraries. 
+Pay attention to the fact that in the case of errors, guisan uses C++ exceptions instead of the integer return codes and `SDL_{Set/Get}Error` combo used by other SDL libraries.  
+All the widgets and classes provided by guisan are located in the namespace `gcn`. 
 
 ## Library initialization
 
 Several objects need to be created to be able to use guisan in your project. According to the examples provided, the required parts are:
-* a Graphics object, like an `SDLGraphics` to handle widget drawing
-* an Input object to manage events
-* an ImageLoader, which is used internally to... load images, for example to create `Icon`s or `ImageButton`s
-* a GUI object
-* a Font object to draw texts such as `Label`s or captions. Guisan provides ImageFont out of the box, but if you prefer to use TrueType fonts, SDLTrueTypeFont is also available (imported from Guichan, justifies the SDL2\_ttf dependency).
-* a Container object. Indeed, the GUI object can only contain one widget, so if you plan to use more than one at the same time, the Container is the only way to go. 
+* a `Graphics` object, like an `SDLGraphics` to handle widget drawing
+* an `Input` object to manage events
+* an `ImageLoader`, which is used internally to... load images, for example to create `Icon`s or `ImageButton`s
+* a `GUI` object
+* a `Font` object to draw texts such as `Label`s or captions. Guisan provides ImageFont out of the box, but if you prefer to use TrueType fonts, SDLTrueTypeFont is also available (imported from Guichan, justifies the SDL2\_ttf dependency).
+* a `Container` object. Indeed, the GUI object can only contain one widget, so if you plan to use more than one at the same time, the Container is the only way to go. 
 
 Please note: guisan is **not compatible** (yet) with the new SDL2 Render API!
 
