@@ -34,7 +34,7 @@ The first step is to add the necessary headers in your source file:
     #include <guisan.hpp> /* mandatory */
     #include <guisan/sdl.hpp> /* needed for SDL-specific implementations */
 
-Pay attention to the fact that in the case of errors, guisan uses C++ exceptions instead of the integer return codes and `SDL_{Set/Get}Error` combo used by other SDL libraries.  
+Pay attention to the fact that in the case of errors, guisan uses C++ exceptions instead of the integer return codes and `SDL_{Set/Get}Error` combo used by other SDL libraries. Make sure you catch them!  
 All the widgets and classes provided by guisan are located in the namespace `gcn`. 
 
 ## Library initialization
@@ -47,7 +47,11 @@ Several objects need to be created to be able to use guisan in your project. Acc
 * a `Font` object to draw texts such as `Label`s or captions. Guisan provides ImageFont out of the box, but if you prefer to use TrueType fonts, SDLTrueTypeFont is also available (imported from Guichan, justifies the SDL2\_ttf dependency).
 * a `Container` object. Indeed, the GUI object can only contain one widget, so if you plan to use more than one at the same time, the Container is the only way to go. 
 
-Please note: guisan is **not compatible** (yet) with the new SDL2 Render API!
+Please note: guisan is **not compatible** (yet) with the new SDL2 Render API! See SDL2Graphics for an attempt to fix this.  
+In the meantime, the workaround I found consists of:
+* creating a dedicated SDL_Surface with the dimensions of your window. Fill it with an opaque color (I recommend magenta), then set this color as the colorkey for this surface. Set its blend mode to `SDL_BLENDMODE_NONE`. 
+* from this SDL_Surface, create a SDL_Texture using `SDL_CreateTextureFromSurface`. Set the blend mode of this texture to `SDL_BLENDMODE_BLEND`. 
+* Set the target surface for the Graphics object to your dedicated surface. 
 
 ## Event loop
 
@@ -55,5 +59,9 @@ The next step is to include guisan in your game event loop.
 
 * At the end of your event processing code, add a call to the `pushInput(SDL_Event event)` method of the `gcn::SDLInput` object to make guisan aware of this event.  
 * Then, we would like the GUI to process this event. To do so, call the `logic()` method of the `Gui` object. No parameter is needed. 
+* If you use SDLGraphics with the workaround explained above: now is the time to clear your dedicated surface using `SDL_FillRect()` and a transparent color (alpha value of 0). 
 * Next, it is time to draw the updates to the target surface, using the `draw()` method of the `Gui` object. Again, no parameter is needed. 
-* Finally, we tell SDL to display the changes on the screen with a call to `SDL_UpdateWindowSurface()`. 
+* If you use SDLGraphics with the workaround explained above: update your dedicated texture with the contents of the dedicated GUI surface using `SDL_UpdateTexture`, then do `SDL_RenderCopy` to copy the texture contents to the renderer. 
+* Finally, we tell SDL to display the changes on the screen with a call to `SDL_UpdateWindowSurface()` if you use the window surface, or `SDL_RenderPresent()` if you use a renderer. 
+
+Please see the examples sdlwidgets.cpp and sdl2widgets.cpp for the 2 possible solutions (SDLGraphics + GetWindowSurface  or  SDL2Graphics + renderer). 
