@@ -8,7 +8,7 @@ The following GUI elements are supported by guisan:
 * Icon
 * ImageButton: a button which displays an image instead of a caption
 * ImageTextButton: a personal addition, which displays a button containing both an image and a caption next to each other
-* InputBox: again a personal addition subclassed from Window, to ask the user for a short text input (IP address, username...) (not yet merged in `main`)
+* InputBox: again a personal addition subclassed from Window, to ask the user for a short text input (IP address, username...)
 * Label: a simple text
 * ListBox
 * MessageBox: a personal addition subclassed from Window, which allows to display a short text (warning, error, confirmation...) with a few buttons using user-specified texts
@@ -21,4 +21,5 @@ The following GUI elements are supported by guisan:
 * Tab
 * Textbox: a multi-line area for text
 * Textfield: a single-line area for text
+* ToggleButton: personal addition, it is a text button which can keep its pressed state and can serve pretty much the same purpose as a checkbox
 * Window: a subwindow which appears inside your SDL window. It uses a custom layout. 
